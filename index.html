@@ -1,173 +1,442 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17070d">
-<title>Aşkım ❤️</title>
+<meta name="theme-color" content="#17051d">
+<title>Bir Özür, Bir Lale ❤️</title>
+
 <style>
-:root{--bg:#10070b;--wine:#5b1028;--red:#d9274f;--pink:#ff9caf;--gold:#f5d5dc}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at top,#391020 0%,#17070d 48%,#090609 100%);color:#fff0f3;font-family:Georgia,"Times New Roman",serif;min-height:100vh}
-button{font:inherit}
-.gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 35%,#57152d,#17070d 65%,#090609)}
-.gate-card{width:min(100%,430px);text-align:center;padding:36px 25px;border:1px solid #a83a59;border-radius:24px;background:#17090feF;box-shadow:0 20px 80px #0009}
-.heart{font-size:46px;filter:drop-shadow(0 0 16px #ff456c)}
-h1,h2{font-weight:normal}
-.gate h1{font-size:clamp(32px,8vw,48px);margin:12px 0;color:#ffdce4}
-.gate p{color:#e9b7c4;line-height:1.6}
-input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid #9e3a59;background:#0d070b;color:white;font-size:18px;text-align:center;letter-spacing:3px;outline:none}
-.primary{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(120deg,#8d1838,#e12d55);color:white;cursor:pointer;box-shadow:0 8px 25px #a9163d55}
-.gate .primary{width:100%;margin-top:13px}
-#error{min-height:24px;color:#ff9caf;font-size:14px}
-main{display:none;overflow:hidden}
-.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 22px 55px;position:relative}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#e78ba1;font:12px Arial,sans-serif}
-.hero h1{font-size:clamp(48px,12vw,88px);margin:18px 0 12px;color:#ffe1e8;text-shadow:0 0 30px #b41b4c88}
-.hero p{max-width:560px;line-height:1.8;color:#eac4ce;font-size:18px}
-.scroll{margin-top:35px;color:#f39aaf;text-decoration:none;font:13px Arial,sans-serif;letter-spacing:2px}
-section{width:min(900px,calc(100% - 36px));margin:0 auto;padding:65px 0;text-align:center}
-section h2{font-size:clamp(30px,7vw,45px);color:#ffdce4;margin:0 0 20px}
-.rule{width:70px;height:2px;background:#c52c50;margin:0 auto 28px}
-.story{font-size:18px;line-height:1.9;color:#eacbd2;max-width:700px;margin:auto}
-.note{margin:30px auto 0;max-width:650px;padding:28px;border:1px solid #67223a;border-radius:18px;background:linear-gradient(145deg,#32101eaa,#14090fdd);font-size:18px;line-height:1.9;color:#f4dce2}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-.photo-card{min-width:0}
-.photo-card .photo{min-height:170px}
-.caption{margin:11px 4px 0;color:#f0c4cf;font-size:16px;line-height:1.6;font-style:italic}
-.video-wrap{width:min(100%,680px);margin:28px auto 0;overflow:hidden;border:1px solid #743047;border-radius:16px;background:#090609;box-shadow:0 12px 35px #0008}
-.video-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.photo{min-height:170px;border:1px dashed #9c3a57;border-radius:16px;background:linear-gradient(145deg,#3b1425,#170a11);display:grid;place-items:center;padding:18px;color:#e9a8b8;line-height:1.5}
-.photo span{font-size:34px;display:block;margin-bottom:8px}
-.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}
-.unit{min-width:76px;padding:15px 10px;border:1px solid #743047;border-radius:14px;background:#210c16}
-.unit strong{display:block;font-size:28px;color:#ffdce4;font-weight:normal}
-.unit small{color:#d99aaa;font:11px Arial,sans-serif;letter-spacing:1px}
-footer{text-align:center;padding:35px 18px 55px;color:#c98a9d}
-.music{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid #a83a59;border-radius:999px;padding:12px 16px;background:#260c18;color:#ffe4ea;cursor:pointer;box-shadow:0 5px 20px #0008}
-.spark{position:fixed;top:-30px;z-index:2;pointer-events:none;animation:fall linear forwards;color:#ff7896;text-shadow:0 0 12px #ff315f}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-@media(max-width:560px){.gallery{grid-template-columns:1fr}.photo{min-height:145px}section{padding:48px 0}.hero{min-height:85vh}}
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#17051d;
+  color:white;
+  font-family:Georgia,serif;
+}
+
+.scene {
+  min-height:100vh;
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 18px;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    linear-gradient(to bottom,rgba(19,3,25,.45),rgba(14,0,19,.22) 45%,rgba(9,0,15,.83)),
+    url("arkaplan.jpg") center center / cover no-repeat;
+}
+
+.scene::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse at 50% 48%,
+    transparent 5%,rgba(22,0,27,.12) 40%,rgba(8,0,13,.55) 100%);
+}
+
+.glow {
+  position:absolute;
+  width:330px;
+  height:330px;
+  top:42%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#ff00b7;
+  filter:blur(110px);
+  opacity:.25;
+  z-index:-1;
+  animation:glow 4s infinite alternate;
+}
+
+.heading {
+  position:relative;
+  z-index:4;
+  text-align:center;
+  margin-bottom:-5px;
+  animation:fadeDown 2s ease both;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:6px;
+  color:#ffc2ef;
+  margin-bottom:14px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(32px,8vw,58px);
+  font-weight:normal;
+  letter-spacing:3px;
+  color:#fff0fc;
+  text-shadow:
+    0 0 8px #ff8be8,
+    0 0 22px #ff00bd,
+    0 0 55px #ff00bd;
+  animation:titlePulse 3s infinite alternate;
+}
+
+.flower-wrap {
+  width:min(88vw,370px);
+  height:370px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  margin-top:0;
+  animation:flowerAppear 2s 0.3s both;
+}
+
+.flower-halo {
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  border:1px solid rgba(255,91,224,.35);
+  box-shadow:0 0 35px rgba(255,0,191,.3),
+             inset 0 0 35px rgba(255,0,191,.15);
+  animation:halo 8s linear infinite;
+}
+
+.flower-halo::before,
+.flower-halo::after {
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid rgba(255,120,231,.2);
+  border-radius:50%;
+}
+
+.flower-halo::after {
+  inset:-15px;
+  border-style:dashed;
+  animation:halo 18s linear infinite reverse;
+}
+
+.tulip {
+  width:220px;
+  height:300px;
+  overflow:visible;
+  filter:drop-shadow(0 0 12px #ff00cb)
+         drop-shadow(0 0 30px rgba(255,0,190,.65));
+  animation:tulipSway 5s ease-in-out infinite;
+  transform-origin:50% 100%;
+}
+
+.petal {
+  fill:url(#pink);
+  stroke:#ffb2f0;
+  stroke-width:1.4;
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  opacity:0;
+  animation:openPetal 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.p1 { animation-delay:.4s; }
+.p2 { animation-delay:.7s; }
+.p3 { animation-delay:1s; }
+.p4 { animation-delay:1.3s; }
+.p5 { animation-delay:1.6s; }
+
+.flower-stem {
+  stroke:url(#green);
+  stroke-width:7;
+  stroke-linecap:round;
+  fill:none;
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+  animation:drawStem 2s 1.3s ease forwards;
+}
+
+.leaf {
+  fill:url(#green);
+  stroke:#56ffc2;
+  stroke-width:1;
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  opacity:0;
+  animation:leafOpen 1.8s 2s ease forwards;
+}
+
+.leaf2 { animation-delay:2.3s; }
+
+.letter {
+  position:relative;
+  z-index:4;
+  width:min(100%,510px);
+  text-align:center;
+  padding:24px 22px;
+  margin-top:-12px;
+  border:1px solid rgba(255,170,237,.25);
+  border-radius:20px;
+  background:rgba(23,0,27,.55);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 35px rgba(255,0,183,.13);
+  animation:fadeUp 2s 2.3s both;
+}
+
+.letter .small {
+  font-size:11px;
+  letter-spacing:4px;
+  color:#ff9be6;
+  margin-bottom:15px;
+}
+
+.letter p {
+  color:#fff0fc;
+  font-size:clamp(15px,4vw,19px);
+  line-height:1.85;
+  text-shadow:0 0 12px rgba(255,0,190,.35);
+}
+
+.heart {
+  color:#ff47d3;
+  font-size:27px;
+  margin-top:15px;
+  display:inline-block;
+  text-shadow:0 0 20px #ff00c8;
+  animation:heartbeat 1.5s infinite;
+}
+
+.signature {
+  margin-top:16px;
+  color:#ffc4ee;
+  font-size:13px;
+  font-style:italic;
+  letter-spacing:1px;
+}
+
+.particles {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.particle {
+  position:absolute;
+  bottom:-25px;
+  color:#ff9ce9;
+  text-shadow:0 0 12px #ff00bd;
+  animation:rise linear forwards;
+}
+
+.footer {
+  position:relative;
+  z-index:4;
+  color:rgba(255,218,246,.65);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:24px;
+  animation:fadeUp 2s 3s both;
+}
+
+@keyframes openPetal {
+  0% { opacity:0; transform:scale(.15) rotate(-25deg); }
+  70% { opacity:1; }
+  100% { opacity:1; transform:scale(1) rotate(0deg); }
+}
+
+@keyframes drawStem {
+  to { stroke-dashoffset:0; }
+}
+
+@keyframes leafOpen {
+  from { opacity:0; transform:scale(.1) rotate(-35deg); }
+  to { opacity:1; transform:scale(1) rotate(0); }
+}
+
+@keyframes tulipSway {
+  0%,100% { transform:rotate(-3deg); }
+  50% { transform:rotate(3deg); }
+}
+
+@keyframes halo {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes glow {
+  from { opacity:.15; transform:translate(-50%,-50%) scale(.8); }
+  to { opacity:.4; transform:translate(-50%,-50%) scale(1.2); }
+}
+
+@keyframes heartbeat {
+  50% { transform:scale(1.3); }
+}
+
+@keyframes titlePulse {
+  to { text-shadow:0 0 15px #fff,0 0 40px #ff00bd,0 0 75px #ff00bd; }
+}
+
+@keyframes flowerAppear {
+  from { opacity:0; transform:translateY(40px) scale(.7); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes rise {
+  0% { opacity:0; transform:translateY(0) rotate(0); }
+  15% { opacity:1; }
+  100% { opacity:0; transform:translateY(-110vh) rotate(360deg); }
+}
+
+@media(max-height:750px) {
+  .scene { padding-top:15px; padding-bottom:15px; }
+  .flower-wrap { height:290px; transform:scale(.85); margin:-10px 0; }
+  .letter { padding:16px; }
+  .letter p { line-height:1.6; }
+  .footer { margin-top:15px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="gate" id="gate">
-  <div class="gate-card">
-    <div class="heart">♥</div>
-    <div class="eyebrow">Sadece sana özel</div>
-    <h1>Aşkım</h1>
-    <p>Senin için küçük bir dünyam var.<br>Kapıyı açmak için şifremizi yaz. ❤️</p>
-    <form id="login">
-      <input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifremiz" aria-label="Şifre">
-      <button class="primary" type="submit">Kalbime gir ♥</button>
-    </form>
-    <div id="error" aria-live="polite"></div>
-  </div>
-</div>
-<main id="site">
-  <header class="hero">
-    <div class="eyebrow">Yeni bir yıl, aynı dilek</div>
-    <h1>Aşkım, iyi ki varsın.</h1>
-    <p>Yeni yılın en güzel tarafı takvimde değişen rakamlar değil; her yeni günde seni sevmeye devam edebilmek.</p>
-    <a class="scroll" href="#hikayemiz">BİZİM HİKÂYEMİZ ↓</a>
+<main class="scene">
+
+  <div class="glow"></div>
+  <div class="particles" id="particles"></div>
+
+  <header class="heading">
+    <div class="eyebrow">Kalbimden sana...</div>
+    <h1>Özür Dilerim</h1>
   </header>
-  <section id="hikayemiz">
-    <div class="eyebrow">Birlikte yazdığımız</div>
-    <h2>Bizim hikâyemiz</h2><div class="rule"></div>
-    <p class="story">Bazı insanlar hayatına gelir ve sıradan günleri bile güzelleştirir. Sen benim için öyle birisin. Birlikte biriktirdiğimiz her anı, paylaştığımız her gülümsemeyi ve daha yaşayacağımız nice güzel günü çok kıymetli buluyorum.</p>
-  </section>
-  <section>
-    <div class="eyebrow">Kalbimden sana</div>
-    <h2>Sana bir mektubum var</h2><div class="rule"></div>
-    <div class="note">Aşkım,<br><br>Bu küçük site, sana söylemek istediklerimin yalnızca minicik bir kısmı. Hayatıma kattığın güzellikler için teşekkür ederim. Yeni yılda da birlikte gülmek, yeni anılar biriktirmek ve birbirimize iyi gelmek dileğiyle…<br><br>İyi ki benim hayatımdasın. Seni çok seviyorum. ❤️</div>
-  </section>
-  <section>
-    <div class="eyebrow">Bizim şarkımız</div>
-    <h2>Dilerim Ki</h2><div class="rule"></div>
-    <p class="story">Bu şarkı çalarken aklımda yine sen olacaksın. ♡</p>
-    <div class="video-wrap" id="songBox"><div style="padding:24px;color:#e9a8b8">Şarkı, giriş yaptığında burada açılacak. Otomatik oynatma engellenirse videodaki oynat düğmesine dokunabilirsin. ❤️</div></div>
-  </section>
-  <section>
-    <div class="eyebrow">En güzel kareler</div>
-    <h2>Anılarımız</h2><div class="rule"></div>
-    <p class="story">Yedi özel kare, yedi küçük hatıra… Her fotoğrafın altında sana ait bir cümle var. ❤️</p>
-    <div class="gallery">
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 1</div></div><p class="caption">“Seninle başlayan her şey, en güzel hikâyem.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 2</div></div><p class="caption">“Bir gülüşün, bütün günümü güzelleştirmeye yeter.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 3</div></div><p class="caption">“En sevdiğim yer, senin yanın.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 4</div></div><p class="caption">“Sen varken en sıradan an bile hatıraya dönüşüyor.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 5</div></div><p class="caption">“Kalbimin en güzel tesadüfü sensin.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 6</div></div><p class="caption">“Her karede başka bir sebep, seni yeniden sevmek için.”</p></div>
-      <div class="photo-card"><div class="photo"><div><span>♡</span>Fotoğraf 7</div></div><p class="caption">“Daha yaşayacağımız nice güzel anıya, el ele.”</p></div>
+
+  <div class="flower-wrap">
+    <div class="flower-halo"></div>
+
+    <svg class="tulip" viewBox="0 0 220 300"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffb5f0"/>
+          <stop offset="35%" stop-color="#ff36d2"/>
+          <stop offset="70%" stop-color="#e600ad"/>
+          <stop offset="100%" stop-color="#76005c"/>
+        </linearGradient>
+
+        <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8affd0"/>
+          <stop offset="50%" stop-color="#12d68a"/>
+          <stop offset="100%" stop-color="#005b43"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sap -->
+      <path class="flower-stem"
+            d="M110 115 Q104 195 112 285"/>
+
+      <!-- Yapraklar -->
+      <path class="leaf"
+            d="M108 235 Q45 190 48 260 Q76 276 108 235Z"/>
+
+      <path class="leaf leaf2"
+            d="M112 260 Q178 197 177 248 Q156 277 112 260Z"/>
+
+      <!-- Lale yaprakları -->
+      <g>
+        <path class="petal p1"
+          d="M110 126 Q48 90 55 28 Q77 48 110 75Z"/>
+
+        <path class="petal p2"
+          d="M110 126 Q65 73 88 12 Q108 40 110 75Z"/>
+
+        <path class="petal p3"
+          d="M110 126 Q96 55 110 5 Q133 53 110 126Z"/>
+
+        <path class="petal p4"
+          d="M110 126 Q132 40 151 12 Q164 76 110 126Z"/>
+
+        <path class="petal p5"
+          d="M110 126 Q155 48 170 28 Q178 100 110 126Z"/>
+      </g>
+
+      <!-- Yaprak ışıkları -->
+      <path d="M110 119 Q111 65 110 19"
+            stroke="#ffd6f7" stroke-width="2"
+            opacity=".65" fill="none"/>
+
+      <path d="M110 140 Q106 190 112 278"
+            stroke="#baffdf" stroke-width="1.5"
+            opacity=".6" fill="none"/>
+
+    </svg>
+  </div>
+
+  <section class="letter">
+    <div class="small">SANA BİR MESAJIM VAR</div>
+
+    <p>
+      Seni kırmak istemezdim.
+      Bazen kelimelerim duygularımın önüne geçiyor.
+      Ama bilmeni isterim ki sen benim için çok değerlisin.
+      Özür dilerim sevgilim. ❤️
+    </p>
+
+    <div class="heart">♥</div>
+
+    <div class="signature">
+      Her şeyden çok değerlisin...
     </div>
   </section>
-  <section>
-    <div class="eyebrow">Bir dilek tut</div>
-    <h2>Nice güzel yıllarımıza</h2><div class="rule"></div>
-    <p class="story">Takvim kaç kez değişirse değişsin, dileğim aynı: mutluluğumuzun çoğalması ve birlikte daha nice güzel başlangıçlara…</p>
-    <div class="countdown" id="countdown">
-      <div class="unit"><strong id="days">—</strong><small>GÜN</small></div>
-      <div class="unit"><strong id="hours">—</strong><small>SAAT</small></div>
-      <div class="unit"><strong id="mins">—</strong><small>DAKİKA</small></div>
-      <div class="unit"><strong id="secs">—</strong><small>SANİYE</small></div>
-    </div>
-    <p class="story" id="wish">Yeni yılın kutlu olsun, Aşkım. ❤️</p>
-  </section>
-  <footer>Sevgiyle, sadece sana. ♥</footer>
+
+  <div class="footer">SENİN İÇİN, TÜM KALBİMLE</div>
+
 </main>
-<button class="music" id="music" style="display:none" type="button">♫ Müziği başlat</button>
+
 <script>
-const SECRET = "06062026";
-const gate = document.getElementById('gate');
-const site = document.getElementById('site');
-document.getElementById('login').addEventListener('submit', e => {
-  e.preventDefault();
-  if(document.getElementById('password').value === SECRET){
-    gate.style.display='none'; site.style.display='block';
-    document.getElementById('music').style.display='block';
-    startSong();
-    startHearts();
-    window.scrollTo(0,0);
-  } else {
-    document.getElementById('error').textContent='Şifre doğru değil. Bir kez daha dene. ❤️';
-  }
-});
-function startHearts(){
-  setInterval(()=>{
-    const s=document.createElement('div'); s.className='spark'; s.textContent=['♥','✦','♡'][Math.floor(Math.random()*3)];
-    s.style.left=Math.random()*100+'vw'; s.style.fontSize=(12+Math.random()*18)+'px'; s.style.animationDuration=(5+Math.random()*5)+'s';
-    document.body.appendChild(s); setTimeout(()=>s.remove(),10500);
-  },650);
+const particles = document.getElementById("particles");
+
+function createParticle() {
+  const p = document.createElement("span");
+  p.className = "particle";
+
+  const symbols = ["✦","♡","✧","♥","·"];
+  p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+  p.style.left = Math.random()*100 + "%";
+  p.style.fontSize = (10+Math.random()*17) + "px";
+  p.style.animationDuration = (6+Math.random()*8) + "s";
+
+  particles.appendChild(p);
+
+  setTimeout(() => p.remove(),15000);
 }
-const musicBtn=document.getElementById('music');
-let songFrame=null, songPlaying=false;
-function startSong(){
-  const box=document.getElementById('songBox');
-  if(!songFrame){
-    songFrame=document.createElement('iframe');
-    songFrame.title='Dolu Kadehi Ters Tut - Dilerim Ki';
-    songFrame.allow='autoplay; encrypted-media; picture-in-picture';
-    songFrame.allowFullscreen=true;
-    songFrame.src='https://www.youtube-nocookie.com/embed/aDju79MtUR8?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1';
-    box.replaceChildren(songFrame);
-    songPlaying=true;
-    musicBtn.textContent='♫ Şarkıyı durdur';
-  }else{
-    const command=songPlaying?'pauseVideo':'playVideo';
-    songFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), '*');
-    songPlaying=!songPlaying;
-    musicBtn.textContent=songPlaying?'♫ Şarkıyı durdur':'♫ Şarkıyı başlat';
-  }
+
+for(let i=0;i<20;i++) {
+  setTimeout(createParticle,i*180);
 }
-musicBtn.addEventListener('click',startSong);
-function updateCountdown(){
-  const now=new Date(), target=new Date(now.getFullYear()+1,0,1,0,0,0), diff=Math.max(0,target-now);
-  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-  document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;
-  document.getElementById('mins').textContent=m;document.getElementById('secs').textContent=s;
-}
-updateCountdown();setInterval(updateCountdown,1000);
+
+setInterval(createParticle,350);
 </script>
+
 </body>
 </html>
